@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fauz Sports Center</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Fauz Sports Center</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+<h2>Place Your Order</h2>
+
+<form action="thankyou.html" class="order-form">
+    <label>Full Name</label>
+    <input type="text" name="name" required><br><br>
+
+    <label>Phone Number</label>
+    <input type="text" name="phone" required><br><br>
+
+    <label>Selected Shoe</label>
+    <input type="text" id="shoeInput" name="shoe" readonly><br><br>
+
+    <label>Size</label>
+    <input type="number" name="size" required><br><br>
+
+    <label>Delivery Location</label>
+    <input type="text" name="location" required><br><br>
+
+    <button type="submit">Submit Order</button>
+</form>
+
+<script>
+    // Get shoe from URL
+    const params = new URLSearchParams(window.location.search);
+    const shoeName = params.get('shoe');
+    if(shoeName) {
+        document.getElementById('shoeInput').value = shoeName;
+    }
+</script>
